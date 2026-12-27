@@ -1,0 +1,30 @@
+DAY 2 - MOTHERBOARD CARD
+========================
+
+Computer model: Lenovo IdeaPad S340-14IIL
+System model code: 81WJ
+
+Motherboard manufacturer: LENOVO
+Motherboard model: LNVNB161216
+Motherboard version: SDK0Q55722 WIN
+
+Form factor: Notebook / laptop system board
+Note: Lenovo's public specifications identify this as a notebook model; they do not state a standard ATX or microATX motherboard size.
+
+Chipset: Intel SoC (System on Chip) platform
+
+BIOS/UEFI version: CUCN73WW (V3.15)
+BIOS/UEFI release date: 04-05-2022 (as displayed by Windows PowerShell; date format may depend on system locale)
+
+Sources:
+- Lenovo PSREF, ideapad S340-14IIL:
+  https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/ideapad_S340_14IIL/ideapad_S340_14IIL_Spec.html
+- Lenovo Support, Product Overview - Notebook:
+  https://support.lenovo.com/gb/en/solutions/pd500345-product-overview-notebook
+
+Collected using Windows PowerShell commands:
+- Get-CimInstance Win32_BaseBoard
+- Get-CimInstance Win32_BIOS
+- Get-CimInstance Win32_ComputerSystem
+
+No PC disassembly performed.

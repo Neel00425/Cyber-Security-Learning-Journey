@@ -1,0 +1,75 @@
+PC HARDWARE PASSPORT — BEFORE INVENTORY
+System: Lenovo IdeaPad S340-14IIL (Machine Type/Model: 81WJ)
+OS: Windows PowerShell
+
+Note: This baseline uses the Windows hardware outputs previously supplied for this PC. Each command is shown immediately above its recorded output. No `free` or `top` output is included.
+
+============================================================
+1. RAM MODULES
+============================================================
+
+Command:
+Get-CimInstance Win32_PhysicalMemory |
+    Select-Object DeviceLocator,
+        @{Name='CapacityGB';Expression={[math]::Round($_.Capacity / 1GB, 0)}},
+        SMBIOSMemoryType, Speed, ConfiguredClockSpeed
+
+Recorded output:
+DeviceLocator  CapacityGB  SMBIOSMemoryType  Speed  ConfiguredClockSpeed
+-------------  ----------  ----------------  -----  -------------------
+ChannelA-DRAM  4           26 (DDR4)          2667   2667
+ChannelB-DRAM  4           26 (DDR4)          2667   2667
+
+RAM summary: 8 GB total (2 x 4 GB DDR4); 2 memory devices reported and both used.
+
+============================================================
+2. PHYSICAL DRIVES
+============================================================
+
+Command:
+Get-PhysicalDisk |
+    Select-Object FriendlyName, MediaType,
+        @{Name='SizeGB';Expression={[math]::Round($_.Size / 1GB, 0)}}, BusType
+
+Recorded output:
+FriendlyName                         MediaType  ApproxSizeGB  BusType
+------------                         ---------  ------------  -------
+NVMe SAMSUNG MZVLB256HBHQ-000L2      SSD        238           RAID*
+WDC WD10SPZX-24Z10                   HDD        931           RAID*
+
+Drive details:
+- Samsung NVMe SSD: 256,060,514,304 bytes (about 238 GiB; marketed capacity 256 GB).
+- WDC HDD: 1,000,204,886,016 bytes (about 931 GiB; marketed capacity 1 TB).
+
+*Windows reported BusType=RAID in the supplied output. This may reflect the Intel storage-controller/RST presentation; the Samsung model identifies the SSD as NVMe. BusType alone does not establish that both drives are SATA.
+
+============================================================
+3. CPU NAME
+============================================================
+
+Command:
+Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name
+
+Recorded output:
+Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz
+
+============================================================
+4. GPU NAME(S)
+============================================================
+
+Command:
+Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty Name
+
+Recorded output:
+NVIDIA GeForce MX250
+Intel(R) UHD Graphics
+
+============================================================
+BASELINE SUMMARY
+============================================================
+RAM: 8 GB (2 x 4 GB DDR4, reported speed 2667)
+Storage: Samsung NVMe SSD 256 GB + WDC HDD 1 TB
+CPU: Intel Core i5-1035G1 @ 1.00 GHz
+GPU: NVIDIA GeForce MX250 + Intel UHD Graphics
+
+This is a baseline inventory of the recorded Windows hardware information. No changing `free` or `top` statistics are included.

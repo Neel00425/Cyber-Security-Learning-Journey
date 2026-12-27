@@ -1,0 +1,78 @@
+DAY 3 STORAGE REPORT
+PC Hardware Passport
+PC: Lenovo IdeaPad S340-14IIL
+Business scenario: Shreeji Kirana Mart (fictional three-branch kirana chain)
+PC role: Billing PC
+
+DRIVES DETECTED BY WINDOWS
+============================================================
+
+1. SSD
+   Model: NVMe SAMSUNG MZVLB256HBHQ-000L2
+   Windows MediaType: SSD
+   Capacity reported by Windows: 256,060,514,304 bytes
+   Approximate marketed capacity: 256 GB
+   Interface: NVMe (PCIe Gen 3 x4; M.2)
+   Windows BusType: RAID
+   HealthStatus: Healthy
+
+   Interface cross-check:
+   The Samsung PM981a specification identifies this model family as
+   an NVMe PCIe SSD. Windows reports BusType as RAID because of the
+   Intel storage-controller/RST presentation; this is not taken as
+   the physical drive interface.
+
+2. HDD
+   Model: WDC WD10SPZX-24Z10
+   Windows MediaType: HDD
+   Capacity reported by Windows: 1,000,204,886,016 bytes
+   Approximate marketed capacity: 1 TB
+   Interface: SATA (SATA 6 Gb/s)
+   Windows BusType: RAID
+   HealthStatus: Healthy
+
+   Interface cross-check:
+   Western Digital's WD10SPZX product specifications identify the
+   drive as a 1 TB 2.5-inch SATA hard drive. Windows reports BusType
+   as RAID because of the Intel storage-controller/RST presentation;
+   this is not taken as the physical drive interface.
+
+SUMMARY
+============================================================
+Total physical drives detected: 2
+SSD drives: 1
+HDD drives: 1
+Combined raw capacity reported by Windows:
+1,256,265,400,320 bytes (approximately 1.26 TB decimal)
+Health status:
+- Samsung SSD: Healthy
+- Western Digital HDD: Healthy
+
+SOFTWARE EVIDENCE
+============================================================
+Windows PowerShell command:
+Get-PhysicalDisk |
+Select-Object FriendlyName,MediaType,BusType,Size,HealthStatus |
+Format-Table -AutoSize
+
+Windows reported:
+- Samsung: MediaType SSD, BusType RAID, HealthStatus Healthy
+- WDC: MediaType HDD, BusType RAID, HealthStatus Healthy
+
+INTERFACE SOURCES USED FOR CROSS-CHECK
+============================================================
+- Samsung PM981a NVMe PCIe SSD specification for
+  MZVLB256HBHQ-000L2 family.
+- Western Digital WD Blue Mobile SATA HDD specification for
+  WD10SPZX: 1 TB capacity and SATA interface.
+
+IMPORTANT NOTES
+============================================================
+1. The report records Windows' actual MediaType, Size, BusType and
+   HealthStatus values.
+2. Both drives show BusType RAID in Windows. The actual drive
+   interfaces are cross-checked against the model specifications:
+   Samsung = NVMe; WD = SATA.
+3. "Healthy" is the status returned by Windows Get-PhysicalDisk.
+   It is not a guarantee that a drive can never fail.
+4. No drive type or interface was inferred from a physical sticker.

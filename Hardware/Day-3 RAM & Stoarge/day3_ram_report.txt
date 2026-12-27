@@ -1,0 +1,45 @@
+DAY 3 RAM REPORT PC Hardware Passport Fictional business: Shreeji Kirana
+Mart PC role: Billing PC for a three-branch kirana chain
+
+1. RAM MODULE INVENTORY
+
+Module 1 Slot label (software DeviceLocator): ChannelA-DRAM Size: 4 GB
+DDR generation (SMBIOSMemoryType 26): DDR4 Rated speed reported by
+Windows (Speed): 2667 MT/s Configured clock speed
+(ConfiguredClockSpeed): 2667 MT/s
+
+Module 2 Slot label (software DeviceLocator): ChannelB-DRAM Size: 4 GB
+DDR generation (SMBIOSMemoryType 26): DDR4 Rated speed reported by
+Windows (Speed): 2667 MT/s Configured clock speed
+(ConfiguredClockSpeed): 2667 MT/s
+
+2. SLOT CAPACITY
+
+Memory slots/devices reported by Win32_PhysicalMemoryArray: 2 Installed
+RAM modules reported by Win32_PhysicalMemory: 2 Slots used out of total:
+2 out of 2
+
+3. SUMMARY
+
+Total installed RAM: 8 GB RAM configuration: 2 x 4 GB DDR generation:
+DDR4 Reported speed: 2667 MT/s per module Available memory slots based
+on the reported total: 0
+
+4. SOFTWARE EVIDENCE AND NOTES
+
+Source: Windows PowerShell Command 1: Get-CimInstance
+Win32_PhysicalMemory Fields used: DeviceLocator, Capacity,
+SMBIOSMemoryType, Speed, ConfiguredClockSpeed
+
+Command 2: Get-CimInstance Win32_PhysicalMemoryArray Field used:
+MemoryDevices
+
+Windows reported SMBIOSMemoryType = 26 for both modules. The supplied
+mapping identifies value 26 as DDR4.
+
+This report records the values returned by Windows software. No
+specifications have been inferred from physical stickers.
+
+Note: Windows reports the module speed as 2667 and the configured clock
+speed as 2667. The report preserves those software values; the output
+does not explicitly state a separate physical transfer rate unit.

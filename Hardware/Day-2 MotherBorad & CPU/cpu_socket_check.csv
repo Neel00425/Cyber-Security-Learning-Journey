@@ -1,0 +1,4 @@
+cpu_model,socket,cores,threads,base_clock,fits_your_board
+Intel Core i5-1035G1,soldered,4,8,1.00 GHz,yes
+Intel Core i7-1065G7,soldered,4,8,1.30 GHz,no
+Intel Core i5-10400,FCLGA1200,6,12,2.90 GHz,no

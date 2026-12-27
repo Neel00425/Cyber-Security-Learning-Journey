@@ -1,0 +1,7 @@
+component,make_model,key_spec,user_replaceable
+motherboard,Lenovo LNVNB161216,Laptop system board,no
+CPU,Intel Core i5-1035G1,"4 cores, 8 threads, 1.00 GHz base; FCBGA1526 package",no
+RAM,Installed memory (8 GB; exact module/onboard layout not confirmed),8 GB total; DDR4 type/speed should be confirmed from Task Manager or Lenovo parts lookup,no
+storage,Samsung MZVLB256HBHQ-000L2 NVMe SSD; WDC WD10SPZX-24Z10 HDD,256 GB-class NVMe SSD + 1 TB-class HDD,yes
+GPU,NVIDIA GeForce MX250; Intel UHD Graphics,Discrete NVIDIA GPU plus integrated Intel graphics,no
+power source,Lenovo AC adapter,65 W adapter (as identified from the supplied charger information),yes

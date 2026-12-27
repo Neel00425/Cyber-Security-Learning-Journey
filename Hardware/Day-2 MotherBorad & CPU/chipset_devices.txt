@@ -1,0 +1,55 @@
+CHIPSET DEVICES AND BUS MAP
+System: Lenovo IdeaPad S340-14IIL (81WJ)
+Evidence: User-supplied Windows PowerShell output from:
+Get-PnpDevice -PresentOnly | Where-Object { $_.Class -in @("USB","SCSIAdapter","Net","MEDIA","System","HDC") } | Format-Table Class,FriendlyName -AutoSize
+
+1. Intel(R) USB 3.10 eXtensible Host Controller - 1.10 (Microsoft)
+   Device role: USB host controller
+   Bus served: USB 3.x bus; controller connects to the system through the PCIe/platform I/O fabric.
+   Evidence: Present in PowerShell output under Class USB.
+
+2. Intel(R) Chipset SATA/PCIe RST Premium Controller
+   Device role: Storage controller for SATA and PCIe/NVMe storage paths (Intel RST).
+   Bus served: SATA and PCIe storage buses.
+   Evidence: Present under Class SCSIAdapter. The user's Get-PhysicalDisk output separately identifies the Samsung SSD as NVMe and the WDC HDD as HDD; Windows reports BusType RAID due to the storage-controller mode.
+
+3. Intel(R) SMBus - 34A3
+   Device role: System-management communication controller for low-speed motherboard devices and sensors.
+   Bus served: SMBus.
+   Evidence: Exact device name present under Class System.
+
+4. Realtek(R) Audio
+   Device role: On-board audio codec/device.
+   Bus served: HD Audio (HDA) audio link, managed through the Intel Smart Sound audio platform.
+   Evidence: Exact device name present under Class MEDIA. The related Intel Smart Sound devices are also present.
+
+5. Intel(R) Smart Sound Technology (Intel(R) SST) Audio Controller
+   Device role: Audio DSP/controller for audio processing and codec communication.
+   Bus served: Intel SST / HD Audio platform link.
+   Evidence: Exact device name present under Class System.
+
+6. Qualcomm Atheros QCA9377 Wireless Network Adapter
+   Device role: Wi-Fi network adapter.
+   Bus served: PCIe for the wireless adapter data connection; wireless radio communicates over Wi-Fi.
+   Evidence: Exact device name present under Class Net. The physical bus is inferred from the adapter/platform design; the supplied listing does not show a Bus field.
+
+7. BayHubTech Integrated MMC/SD controller
+   Device role: SD/MMC card-reader controller.
+   Bus served: PCIe/platform I/O connection to the controller; SD/MMC bus to a memory card.
+   Evidence: Exact device name present under Class SCSIAdapter. Physical upstream bus is not displayed in the supplied listing.
+
+8. Intel(R) PCI Express Root Complex and Intel(R) PCI Express Root Port #5 - 34BC,
+   #9 - 34B0, and #10 - 34B1
+   Device role: PCIe root complex and downstream root ports connecting PCIe devices.
+   Bus served: PCI Express (PCIe).
+   Evidence: Exact device names present under Class System.
+
+9. Intel(R) Management Engine Interface
+   Device role: Platform management interface.
+   Bus served: Intel MEI host interface on the platform/chipset fabric.
+   Evidence: Exact device name present under Class System.
+
+Notes:
+- This list is based on devices currently present in Windows. Some bus details are inferred from the device's standard interface because Get-PnpDevice does not display a bus-type column.
+- “Class System” is a Windows device category; it does not mean every listed device is itself a chipset.
+- No drivers, driver-updater utilities, or update tools were installed.

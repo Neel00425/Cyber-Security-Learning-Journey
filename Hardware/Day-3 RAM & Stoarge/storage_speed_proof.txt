@@ -1,0 +1,46 @@
+STORAGE SPEED PROOF
+PC Hardware Passport
+PC: Lenovo IdeaPad S340-14IIL
+Main drive tested: Samsung NVMe SSD
+Model: MZVLB256HBHQ-000L2
+Reported capacity: 256,060,514,304 bytes (approximately 256 GB)
+
+TEST SETUP
+------------------------------------------------------------
+Free space on C: before test: 42.02 GB
+Test file size: 1,073,741,824 bytes (1 GiB / 1024 MiB)
+Test file creation: fsutil file createnew test1gb.bin 1073741824
+Copy method: PowerShell Copy-Item
+Timing method: Measure-Command
+
+MEASURED RESULT
+------------------------------------------------------------
+Copy time: 0.7343066 seconds
+Calculation requested:
+  Speed = 1024 MB / 0.7343066 seconds
+  Speed = 1394.51 MB/s
+
+Reported copy speed: 1394.51 MB/s
+
+CLEANUP
+------------------------------------------------------------
+Source test file: test1gb.bin
+Destination test file: test1gb_copy.bin
+Both files were deleted using Remove-Item after the test.
+
+IMPORTANT LIMITATION
+------------------------------------------------------------
+This is the observed time for a same-drive PowerShell file copy,
+not a controlled measurement of the SSD's sustained sequential
+read/write throughput.
+
+The test file was created with fsutil file createnew, which creates
+a file of the requested length but does not necessarily write 1 GiB
+of non-zero data to every disk block. Windows file caching and
+filesystem behavior can also affect a short Copy-Item measurement.
+Therefore, the unusually high observed result of 1394.51 MB/s
+should be treated as this test's copy result, not as a verified
+benchmark of the SSD's actual sustained speed.
+
+The requested formula and the exact PowerShell output are preserved
+without changing or inventing the measurement.

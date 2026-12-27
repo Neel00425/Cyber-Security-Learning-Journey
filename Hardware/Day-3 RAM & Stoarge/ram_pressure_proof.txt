@@ -1,0 +1,72 @@
+RAM PRESSURE PROOF
+PC Hardware Passport
+PC: Lenovo IdeaPad S340-14IIL
+Installed RAM: 8 GB (2 x 4 GB DDR4)
+Business scenario: Shreeji Kirana Mart - fictional three-branch kirana chain
+PC role: Billing PC
+
+METHOD
+------------------------------------------------------------
+Operating system: Windows
+Command used for both readings:
+Get-Counter '\Memory\Available MBytes','\Memory\Pages/sec' -SampleInterval 2 -MaxSamples 5
+
+The readings below reproduce the values returned by Windows.
+Available MBytes is the amount of physical memory currently available.
+Pages/sec is the rate of pages read from or written to disk to resolve
+memory references; it is not by itself a direct measurement of swap
+usage.
+
+IDLE READING
+------------------------------------------------------------
+Date: 26-12-2026
+Time range: 15:21:24 to 15:21:32
+
+Sample   Available MBytes   Pages/sec
+1        2024               15.3941
+2        2005               31.17997
+3        2014               0
+4        2011               4.4731
+5        2014               0
+
+UNDER-LOAD READING
+------------------------------------------------------------
+Date: 26-12-2026
+Time range: 15:25:32 to 15:25:40
+
+Sample   Available MBytes   Pages/sec
+1        1515               0
+2        1526               134.2186
+3        1533               0
+4        1542               0
+5        1491               0
+
+OBSERVATION
+------------------------------------------------------------
+Idle available memory range: 2005-2024 MB
+Under-load available memory range: 1491-1542 MB
+The under-load reading shows less available memory than the idle
+reading, consistent with increased memory pressure.
+
+With 8 GB installed, 1491 MB available is approximately 81.8% of
+8 GiB in use (rough estimate using installed capacity; Windows
+hardware-reserved memory and other accounting can affect the exact
+Task Manager percentage).
+
+IMPORTANT LIMITATION
+------------------------------------------------------------
+The supplied under-load counter readings do not independently prove
+that Task Manager crossed 80% memory usage. Confirm the exact peak
+percentage in Task Manager > Performance > Memory if the assignment
+requires a directly observed 80% threshold.
+
+Pages/sec briefly peaked at 134.2186 in the supplied samples. A
+non-zero Pages/sec value does not alone prove that Windows was
+swapping; it can include hard page reads from mapped files as well
+as pagefile activity. No claim of confirmed swapping is made.
+
+SAFETY / CLEANUP
+------------------------------------------------------------
+The user was instructed to save work first and stop opening tabs if
+the PC slowed down. Do not continue increasing browser tabs merely
+to force a higher reading.

@@ -1,0 +1,8 @@
+INVENTORY DIFF — NOT VERIFIED
+
+A valid before/after comparison cannot be claimed yet. The after_inventory.txt file currently contains copied baseline values, not a fresh capture after physical RAM reseating.
+
+To complete this proof on the TOPS lab PC after reseating, run:
+Compare-Object (Get-Content .\before_inventory.txt) (Get-Content .\after_inventory.txt)
+
+If the command produces no output, the two text files are identical. Save the actual command output here. Do not treat this placeholder as proof that a RAM reseat occurred.

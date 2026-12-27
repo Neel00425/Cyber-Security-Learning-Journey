@@ -1,0 +1,22 @@
+SLOT USAGE MAP
+System: Lenovo IdeaPad S340-14IIL (machine type/model reported: 81WJ)
+Evidence: Windows PowerShell output supplied by user + Lenovo PSREF for IdeaPad S340-14IIL.
+Note: Windows reports BusType=RAID (likely Intel RST abstraction), so the exact SATA controller/port mapping is not exposed by these commands. No laptop disassembly was performed.
+
+RAM
+1. Soldered system-board RAM — USED (4 GB detected as one of two 4 GB memory devices; Lenovo PSREF says this platform has soldered memory). Evidence: Win32_PhysicalMemory shows two 4 GB entries, total 8 GB; Lenovo PSREF memory specification.
+2. DDR4 SO-DIMM slot — USED (the second 4 GB memory device is consistent with the documented single SO-DIMM slot; exact physical locator is not identified by the Windows output). Evidence: Win32_PhysicalMemory shows two 4 GB entries; Lenovo PSREF says one soldered memory plus one DDR4 SO-DIMM slot.
+
+M.2
+3. M.2 2280/2242 storage slot — USED (Samsung NVMe SSD detected, 256,060,514,304 bytes). Evidence: Get-PhysicalDisk identifies “NVMe SAMSUNG MZVLB256HBHQ-000L2”; Get-Disk lists the same drive. Lenovo PSREF documents one M.2 PCIe NVMe SSD position.
+4. M.2 WLAN/Wi-Fi card position — UNKNOWN (Lenovo PSREF documents an M.2 WLAN card, but the supplied Windows outputs do not identify its physical slot occupancy separately). Evidence: Lenovo PSREF; no slot-specific Windows evidence supplied.
+
+SATA
+5. 2.5-inch SATA drive bay/connection — USED (WDC WD10SPZX-24Z10 1 TB HDD detected; this drive model is a 2.5-inch SATA HDD and Lenovo PSREF documents a 2.5-inch SATA drive position). Evidence: Get-PhysicalDisk and Get-Disk show WDC WD10SPZX-24Z10; Lenovo PSREF storage specification.
+6. Additional SATA ports/connectors — UNKNOWN (the manual specification confirms the 2.5-inch SATA drive position, but the supplied software output does not enumerate motherboard SATA ports individually).
+
+PCIe
+7. Separate user-accessible PCIe expansion slot — UNKNOWN / NOT DOCUMENTED (Lenovo PSREF does not list a separate PCIe expansion slot for this laptop; the M.2 NVMe connection uses PCIe signaling but is counted above as the M.2 storage slot, not as a separate expansion slot).
+
+IMPORTANT
+“RAID” in the Windows BusType column does not mean both drives are SATA. The SSD name explicitly identifies it as NVMe. These commands do not expose the physical SATA port number or the exact RAM socket label. “Unknown” is used where the evidence cannot confirm the physical detail.
