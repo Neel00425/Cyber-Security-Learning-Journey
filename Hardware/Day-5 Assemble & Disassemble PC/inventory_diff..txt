@@ -1,0 +1,20 @@
+INVENTORY DIFF — NOT VERIFIED
+
+A genuine before/after comparison cannot be claimed from the supplied files because
+after_inventory.txt was prepared by copying the BEFORE inventory values. It is not a
+fresh hardware capture after physical RAM reseating.
+
+After physically reseating the RAM (with the PC powered off, unplugged, and the
+required safety steps completed), run this in PowerShell from the folder containing
+both files:
+
+Compare-Object (Get-Content .\before_inventory.txt) (Get-Content .\after_inventory.txt) |
+    Out-File .\inventory_diff.txt
+
+Interpretation:
+- No output from Compare-Object means the text files are identical.
+- Any output means there are differences to inspect.
+- An empty diff is valid evidence only when after_inventory.txt was freshly captured
+  after the physical reseat using the same commands.
+
+CURRENT STATUS: NOT VERIFIED — do not submit this placeholder as proof of a RAM reseat.

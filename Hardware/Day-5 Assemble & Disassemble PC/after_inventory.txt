@@ -1,8 +1,11 @@
-PC HARDWARE PASSPORT — AFTER INVENTORY (UNVERIFIED COPY)
+PC HARDWARE PASSPORT — AFTER INVENTORY (REFERENCE COPY — NOT VERIFIED)
 System: Lenovo IdeaPad S340-14IIL (Machine Type/Model: 81WJ)
 OS: Windows PowerShell
 
-NOTE: This file reuses the previously supplied BEFORE inventory values as a reference only. The PC was not physically reseated and these values were not recaptured after reseating. Run the commands on the lab PC to create a genuine after inventory. No `free` or `top` output is included.
+IMPORTANT: This file is prepared from the supplied BEFORE inventory for formatting/reference only.
+The RAM module has NOT been confirmed as physically reseated, and these values were NOT freshly
+captured after a reseat. Do not submit this file as proof of a completed reseat. After the physical
+reseat, run the same commands on the same PC and replace the recorded outputs below.
 
 ============================================================
 1. RAM MODULES
@@ -14,13 +17,13 @@ Get-CimInstance Win32_PhysicalMemory |
         @{Name='CapacityGB';Expression={[math]::Round($_.Capacity / 1GB, 0)}},
         SMBIOSMemoryType, Speed, ConfiguredClockSpeed
 
-Recorded output:
+REFERENCE OUTPUT (copied from BEFORE inventory; not a fresh capture):
 DeviceLocator  CapacityGB  SMBIOSMemoryType  Speed  ConfiguredClockSpeed
 -------------  ----------  ----------------  -----  -------------------
 ChannelA-DRAM  4           26 (DDR4)          2667   2667
 ChannelB-DRAM  4           26 (DDR4)          2667   2667
 
-RAM summary: 8 GB total (2 x 4 GB DDR4); 2 memory devices reported and both used.
+RAM summary: 8 GB total (2 x 4 GB DDR4); 2 memory devices reported.
 
 ============================================================
 2. PHYSICAL DRIVES
@@ -31,17 +34,11 @@ Get-PhysicalDisk |
     Select-Object FriendlyName, MediaType,
         @{Name='SizeGB';Expression={[math]::Round($_.Size / 1GB, 0)}}, BusType
 
-Recorded output:
+REFERENCE OUTPUT (copied from BEFORE inventory; not a fresh capture):
 FriendlyName                         MediaType  ApproxSizeGB  BusType
 ------------                         ---------  ------------  -------
 NVMe SAMSUNG MZVLB256HBHQ-000L2      SSD        238           RAID*
 WDC WD10SPZX-24Z10                   HDD        931           RAID*
-
-Drive details:
-- Samsung NVMe SSD: 256,060,514,304 bytes (about 238 GiB; marketed capacity 256 GB).
-- WDC HDD: 1,000,204,886,016 bytes (about 931 GiB; marketed capacity 1 TB).
-
-*Windows reported BusType=RAID in the supplied output. This may reflect the Intel storage-controller/RST presentation; the Samsung model identifies the SSD as NVMe. BusType alone does not establish that both drives are SATA.
 
 ============================================================
 3. CPU NAME
@@ -50,7 +47,7 @@ Drive details:
 Command:
 Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name
 
-Recorded output:
+REFERENCE OUTPUT (copied from BEFORE inventory; not a fresh capture):
 Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz
 
 ============================================================
@@ -60,19 +57,17 @@ Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz
 Command:
 Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty Name
 
-Recorded output:
+REFERENCE OUTPUT (copied from BEFORE inventory; not a fresh capture):
 NVIDIA GeForce MX250
 Intel(R) UHD Graphics
 
 ============================================================
-BASELINE SUMMARY
+BASELINE SUMMARY (REFERENCE ONLY)
 ============================================================
 RAM: 8 GB (2 x 4 GB DDR4, reported speed 2667)
 Storage: Samsung NVMe SSD 256 GB + WDC HDD 1 TB
 CPU: Intel Core i5-1035G1 @ 1.00 GHz
 GPU: NVIDIA GeForce MX250 + Intel UHD Graphics
 
-This is a baseline inventory of the recorded Windows hardware information. No changing `free` or `top` statistics are included.
-
-
-VERIFICATION STATUS: NOT VERIFIED — physical RAM reseating and a fresh hardware capture have not been performed.
+VERIFICATION STATUS: NOT VERIFIED — physical RAM reseating and a fresh after-reseat
+hardware capture have not been confirmed.
