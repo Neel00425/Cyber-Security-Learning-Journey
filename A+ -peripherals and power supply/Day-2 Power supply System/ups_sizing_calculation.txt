@@ -1,0 +1,40 @@
+================================================================================
+UPS SIZING CALCULATION
+Clinic: Dr. Patel's Dental Clinic (Reception Desk)
+Location: Satellite, Ahmedabad, Gujarat
+Constraint: External power labels only — no devices opened
+================================================================================
+
+1. DEVICE WATTAGE LIST (From External Adapter/Device Labels)
+--------------------------------------------------------------------------------
+- Laptop Charger (Lenovo IdeaPad S340-14IIL) :  65 W  (20 V x 3.25 A)
+- LED Monitor (Standard 22"-24" Office)      :  30 W  (Label example: 19V x 1.58A ≈ 30 W)
+- Wi-Fi Router (Standard Dual-Band)          :  12 W  (Label example: 12V x 1.0A = 12 W)
+--------------------------------------------------------------------------------
+Total Load (Watts)                           : 107 W
+
+2. VA CONVERSION (Power Factor = 0.6)
+--------------------------------------------------------------------------------
+Formula: VA = Total Watts / 0.6
+
+- Calculation: 107 W / 0.6 = 178.33 VA
+
+3. ADDING 25% HEADROOM
+--------------------------------------------------------------------------------
+Formula: Recommended Minimum VA = VA x 1.25
+
+- Headroom   : 178.33 VA x 0.25 = 44.58 VA
+- Total Req. : 178.33 VA + 44.58 VA = 222.92 VA
+
+4. FINAL UPS SELECTION
+--------------------------------------------------------------------------------
+Available Standard Sizes : 600 VA | 850 VA | 1000 VA | 1500 VA
+Calculated Minimum       : 222.92 VA
+Selected UPS Size        : 600 VA (Next available standard size above 222.92 VA)
+
+5. NOTE ON ACTUAL LABELS
+--------------------------------------------------------------------------------
+If your monitor or Wi-Fi router label shows a different wattage, replace those
+values above and recalculate:
+  Final VA = (Laptop W + Monitor W + Router W) / 0.6 x 1.25
+================================================================================

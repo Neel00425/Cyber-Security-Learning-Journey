@@ -1,0 +1,8 @@
+device_name,interface,type
+Standard PS/2 Keyboard,Internal,input
+HID-compliant mouse,Internal,input
+HID-compliant mouse,USB-A,input
+Integrated Camera,Internal USB,imaging
+Integrated Monitor,Internal,output
+Microphone Array (2- Realtek(R) Audio),Internal,input
+Speakers (2- Realtek(R) Audio),Internal,output

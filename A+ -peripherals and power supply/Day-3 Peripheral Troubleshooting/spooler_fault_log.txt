@@ -1,0 +1,52 @@
+================================================================================
+PRINTER SPOOLER FAULT REPRODUCTION & RESOLUTION LOG
+Organization : Sai Coaching Classes
+Location     : Vadodara, Gujarat
+Test File    : fee_receipt_001.txt (Notepad)
+Target Device: Microsoft Print to PDF
+Shell Used   : Windows PowerShell (Run as Administrator)
+================================================================================
+
+1. BASELINE CHECK (Before Stopping Spooler)
+--------------------------------------------------------------------------------
+PS C:\Windows\system32> Get-Service Spooler
+
+Status   Name               DisplayName
+------   ----               -----------
+Running  Spooler            Print Spooler
+
+
+2. FAULT REPRODUCTION (Stop the Print Spooler Service)
+--------------------------------------------------------------------------------
+PS C:\Windows\system32> Stop-Service Spooler
+PS C:\Windows\system32> Get-Service Spooler
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  Spooler            Print Spooler
+
+[Test Print Attempt]
+Action : Opened 'fee_receipt_001.txt' in Notepad -> File -> Print -> Selected 'Microsoft Print to PDF'
+Result : FAILED — Print job could not be sent / printer list unavailable or error displayed because the Print Spooler service is stopped.
+
+
+3. RESOLUTION (Start the Print Spooler Service)
+--------------------------------------------------------------------------------
+PS C:\Windows\system32> Start-Service Spooler
+PS C:\Windows\system32> Get-Service Spooler
+
+Status   Name               DisplayName
+------   ----               -----------
+Running  Spooler            Print Spooler
+
+[Verification Print Attempt]
+Action : Opened 'fee_receipt_001.txt' in Notepad -> File -> Print -> Selected 'Microsoft Print to PDF'
+Result : SUCCESS — Prompted for output PDF path and saved 'fee_receipt_001.pdf' without errors.
+
+
+4. LINUX EQUIVALENT COMMANDS (Reference)
+--------------------------------------------------------------------------------
+- Stop service   : sudo systemctl stop cups
+- Check status   : systemctl status cups
+- Start service  : sudo systemctl start cups
+================================================================================

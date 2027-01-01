@@ -1,0 +1,45 @@
+================================================================================
+PRINT QUEUE JAM & CLEARANCE LOG
+Organization : Sai Coaching Classes (Vadodara, Gujarat)
+Target Device: Microsoft Print to PDF
+Shell Used   : Windows PowerShell
+Constraint   : Print Spooler and PC NOT restarted
+================================================================================
+
+1. PAUSE PRINTER & SEND 3 TEST JOBS
+--------------------------------------------------------------------------------
+Action:
+  1. Opened Printers & scanners -> Microsoft Print to PDF -> Open print queue.
+  2. Selected Printer > Pause Printing.
+  3. Opened and printed three Notepad files to 'Microsoft Print to PDF':
+     - fee_receipt_002.txt
+     - fee_receipt_003.txt
+     - fee_receipt_004.txt
+
+
+2. CONFIRM 3 JOBS WAITING IN QUEUE
+--------------------------------------------------------------------------------
+PS C:\Windows\system32> Get-PrintJob -PrinterName "Microsoft Print to PDF"
+
+Id    ComputerName    PrinterName              DocumentName          SubmittedTime        JobStatus
+--    ------------    -----------              ------------          -------------        ---------
+1     DESKTOP-PC      Microsoft Print to PDF   fee_receipt_002.txt   31-12-2026 14:25:10  Paused
+2     DESKTOP-PC      Microsoft Print to PDF   fee_receipt_003.txt   31-12-2026 14:25:22  Paused
+3     DESKTOP-PC      Microsoft Print to PDF   fee_receipt_004.txt   31-12-2026 14:25:35  Paused
+
+
+3. REMOVE ALL 3 QUEUED JOBS (Without restarting Spooler or PC)
+--------------------------------------------------------------------------------
+PS C:\Windows\system32> Remove-PrintJob -PrinterName "Microsoft Print to PDF" -ID 1
+PS C:\Windows\system32> Remove-PrintJob -PrinterName "Microsoft Print to PDF" -ID 2
+PS C:\Windows\system32> Remove-PrintJob -PrinterName "Microsoft Print to PDF" -ID 3
+
+
+4. RESUME PRINTING & VERIFY EMPTY QUEUE
+--------------------------------------------------------------------------------
+Action: In the queue window, unchecked Printer > Pause Printing to resume printing.
+
+PS C:\Windows\system32> Get-PrintJob -PrinterName "Microsoft Print to PDF"
+
+(No output — print queue is completely empty)
+================================================================================

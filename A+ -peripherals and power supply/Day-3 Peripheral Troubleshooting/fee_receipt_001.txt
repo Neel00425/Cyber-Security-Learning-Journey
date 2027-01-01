@@ -1,0 +1,24 @@
+================================================================================
+                          SAI COACHING CLASSES
+                        Alkapuri, Vadodara, Gujarat
+                            FEE RECEIPT #001
+================================================================================
+Date          : 31-12-2026
+Student Name  : [Student Name]
+Batch / Class : Std. 10 (GSEB / CBSE)
+Payment Mode  : Cash / UPI
+
+--------------------------------------------------------------------------------
+Description                                                         Amount (INR)
+--------------------------------------------------------------------------------
+Monthly Tuition Fee (January 2027)                                     2,500.00
+Study Material & Test Series                                             500.00
+--------------------------------------------------------------------------------
+Total Paid                                                             3,000.00
+--------------------------------------------------------------------------------
+
+Status        : PAID
+Received By   : Office Admin, Sai Coaching Classes
+
+Note: This is a computer-generated sample receipt for printer spooler testing.
+================================================================================

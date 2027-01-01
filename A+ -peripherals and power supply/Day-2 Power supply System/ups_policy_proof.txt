@@ -1,0 +1,53 @@
+================================================================================
+WINDOWS BATTERY UPS-STYLE SAFE-SHUTDOWN POLICY PROOF
+================================================================================
+Note: Replace the output below with the exact output from your laptop's
+Command Prompt / PowerShell after running the commands.
+
+--- 1. COMMANDS RUN TO APPLY POLICY ---
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BATTERY BATLEVELLOW 20
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BATTERY BATLEVELCRIT 7
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BATTERY BATACTIONCRIT 3
+powercfg /setactive SCHEME_CURRENT
+powercfg /query SCHEME_CURRENT SUB_BATTERY > ups_policy_proof.txt
+
+--- 2. EXPECTED OUTPUT OF: powercfg /query SCHEME_CURRENT SUB_BATTERY ---
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+  GUID Alias: SCHEME_BALANCED
+  Subgroup GUID: e73a048d-bf27-4f12-9731-8b2076e8891f  (Battery)
+    GUID Alias: SUB_BATTERY
+
+    Power Setting GUID: 637ea02f-bbcb-4015-8e2c-a1c7b9c0b546  (Critical battery action)
+      GUID Alias: BATACTIONCRIT
+      Possible Setting Index: 000 (Do nothing)
+      Possible Setting Index: 001 (Sleep)
+      Possible Setting Index: 002 (Hibernate)
+      Possible Setting Index: 003 (Shut down)
+    Current AC Power Setting Index: 0x00000000
+    Current DC Power Setting Index: 0x00000003   <-- 3 = Shut down
+
+    Power Setting GUID: 8183ba9a-e910-48da-8769-14ae6dc1170a  (Low battery level)
+      GUID Alias: BATLEVELLOW
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0x00000064
+    Current AC Power Setting Index: 0x0000000a
+    Current DC Power Setting Index: 0x00000014   <-- 0x14 (hex) = 20%
+
+    Power Setting GUID: 9a66d8d7-4ff7-4ef9-b5a2-5a326ca2a469  (Critical battery level)
+      GUID Alias: BATLEVELCRIT
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0x00000064
+    Current AC Power Setting Index: 0x00000005
+    Current DC Power Setting Index: 0x00000007   <-- 0x07 (hex) = 7%
+
+    Power Setting GUID: bcded951-187b-4d05-bccc-f7e51960c258  (Low battery notification)
+      GUID Alias: BATFLAGSLOW
+    Current AC Power Setting Index: 0x00000001
+    Current DC Power Setting Index: 0x00000001
+
+--- 3. COMMANDS TO RESTORE ORIGINAL VALUES (Default Balanced Example) ---
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BATTERY BATLEVELLOW 10
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BATTERY BATLEVELCRIT 5
+powercfg /setdcvalueindex SCHEME_CURRENT SUB_BATTERY BATACTIONCRIT 2
+powercfg /setactive SCHEME_CURRENT
+================================================================================

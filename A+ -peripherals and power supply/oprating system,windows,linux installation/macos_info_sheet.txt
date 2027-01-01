@@ -1,0 +1,86 @@
+
+MACOS INFORMATION SHEET
+=======================
+
+Source: Apple Official macOS User Guide
+Status: DOCUMENTED, NOT TESTED
+
+Device: Mac (not available for testing)
+
+COMMAND: sw_vers
+ProductName: macOS - documented, not tested
+ProductVersion: Not available - documented, not tested
+BuildVersion: Not available - documented, not tested
+
+COMMAND: system_profiler SPSoftwareDataType SPHardwareDataType
+
+SOFTWARE INFORMATION:
+macOS Version: Documented, not tested
+Kernel Version: Documented, not tested
+System Software: Documented, not tested
+
+HARDWARE INFORMATION:
+Model Name: Documented, not tested
+Model Identifier: Documented, not tested
+Processor / Chip: Documented, not tested
+Memory (RAM): Documented, not tested
+Serial Number: REDACTED
+Username: REDACTED
+
+NOTE:
+This report is based on Apple's public documentation.
+No Mac hardware was tested.
+No macOS installation or virtual machine was used.
+
+
+
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> Get-Culture
+>>
+>> powercfg /getactivescheme
+>>
+>> powercfg /query SCHEME_CURRENT SUB_VIDEO VIDEOIDLE
+>>
+>> powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE
+
+LCID             Name             DisplayName
+----             ----             -----------
+16393            en-IN            English (India)
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+  GUID Alias: SCHEME_BALANCED
+  Subgroup GUID: 7516b95f-f776-4464-8c53-06167f40cc99  (Display)
+    GUID Alias: SUB_VIDEO
+    Power Setting GUID: 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e  (Turn off display after)
+      GUID Alias: VIDEOIDLE
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0xffffffff
+      Possible Settings increment: 0x00000001
+      Possible Settings units: Seconds
+    Current AC Power Setting Index: 0x0000012c
+    Current DC Power Setting Index: 0x00000000
+
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+  GUID Alias: SCHEME_BALANCED
+  Subgroup GUID: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Sleep)
+    GUID Alias: SUB_SLEEP
+    Power Setting GUID: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Sleep after)
+      GUID Alias: STANDBYIDLE
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0xffffffff
+      Possible Settings increment: 0x00000001
+      Possible Settings units: Seconds
+    Current AC Power Setting Index: 0x00000384
+    Current DC Power Setting Index: 0x00000000
+
+
+
+PS C:\WINDOWS\system32> Set-Culture en-IN
+>>
+>> powercfg /setacvalueindex SCHEME_CURRENT SUB_VIDEO VIDEOIDLE 600
+>>
+>> powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP STANDBYIDLE 1800
+>>
+>> powercfg /setactive SCHEME_CURRENT

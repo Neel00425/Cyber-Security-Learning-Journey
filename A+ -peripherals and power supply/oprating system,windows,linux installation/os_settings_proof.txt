@@ -1,0 +1,38 @@
+
+CYBER CAFE RECEPTION - OS SETTINGS PROOF
+
+Computer: Windows 10 Lenovo Laptop
+Power Plan: Balanced
+
+1. CULTURE SETTINGS
+Command: Set-Culture en-IN
+Verified Culture: en-IN
+Display Name: English (India)
+
+2. SCREEN OFF SETTINGS
+Command: powercfg /setacvalueindex SCHEME_CURRENT SUB_VIDEO VIDEOIDLE 600
+Before/Current AC Value: 600 seconds
+Applied AC Value: 600 seconds
+Duration: 10 Minutes
+
+3. SLEEP SETTINGS
+Command: powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP STANDBYIDLE 1800
+Before/Current AC Value: 1800 seconds
+Applied AC Value: 1800 seconds
+Duration: 30 Minutes
+
+4. POWER PLAN
+Command: powercfg /setactive SCHEME_CURRENT
+Status: Executed successfully
+
+5. RESTORATION STATUS
+Culture: en-IN (verified)
+Screen Off: 600 seconds (verified)
+Sleep: 1800 seconds (verified)
+
+Note:
+Original settings were not separately recorded before
+the changes. Restoration to original values cannot
+be confirmed from the available evidence.
+
+END OF REPORT

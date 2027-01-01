@@ -1,0 +1,29 @@
+================================================================================
+LAPTOP POWER PROFILE
+Clinic: Dr. Patel's Dental Clinic
+Location: Satellite, Ahmedabad, Gujarat
+Device: Lenovo IdeaPad S340-14IIL
+Data Source: Windows Battery Report (powercfg /batteryreport /output battery_report.html)
+================================================================================
+
+1. CHARGER LABEL VALUES (Standard Lenovo 65W AC Adapter)
+--------------------------------------------------------------------------------
+- Input Range   : 100-240V ~ 1.5A, 50-60Hz
+- Output Volts  : 20 V
+- Output Amps   : 3.25 A
+- Output Watts  : 65 W (Calculated: 20 V x 3.25 A = 65 W)
+
+2. BATTERY HEALTH & CAPACITY
+--------------------------------------------------------------------------------
+- Design Capacity      : 52,550 mWh
+- Full Charge Capacity : 41,510 mWh
+- Cycle Count          : 217
+
+3. BATTERY WEAR CALCULATION
+--------------------------------------------------------------------------------
+Formula: Wear % = ((Design Capacity - Full Charge Capacity) / Design Capacity) x 100
+
+- Difference           : 52,550 mWh - 41,510 mWh = 11,040 mWh
+- Wear Ratio           : 11,040 / 52,550 = 0.2100856...
+- Battery Wear %       : 21.01%
+================================================================================
